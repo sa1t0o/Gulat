@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пошли гулять?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Caveat:wght@600;700&family=Bungee&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-top:#F3D6DA;
+    --sky-bottom:#6B2E3D;
+    --gold:#C9505F;
+    --moss:#7A2E3A;
+    --ink:#2A1620;
+    --paper:#FBF2F3;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:linear-gradient(180deg,var(--sky-top) 0%, #E9AEB6 28%, #9C5763 55%, var(--sky-bottom) 100%);
+    background-attachment:fixed;
+    position:relative;
+  }
+  /* soft drifting sun */
+  .sun{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    width:64px;height:64px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #FFE6E9, var(--gold) 70%);
+    box-shadow:0 0 40px 10px rgba(201,80,95,0.35);
+    animation:drift 12s ease-in-out infinite;
+  }
+  @keyframes drift{
+    0%,100%{transform:translateX(-50%) translateY(0);}
+    50%{transform:translateX(-46%) translateY(6px);}
+  }
+
+  /* drifting leaves */
+  .leaf{
+    position:absolute;
+    top:-40px;
+    font-size:20px;
+    opacity:0;
+    animation:leafFall linear infinite;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes leafFall{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    8%{ opacity:.85; }
+    92%{ opacity:.85; }
+    100%{ transform:translateY(105vh) translateX(30px) rotate(200deg); opacity:0; }
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    border-radius:28px;
+    padding:36px 30px 32px;
+    box-shadow:0 24px 60px -20px rgba(42,22,32,0.45);
+    overflow:hidden;
+    animation:cardIn .7s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(18px) scale(.98); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--moss);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  /* Stranger Things nod */
+  .st-badge{
+    display:inline-block;
+    font-family:'Bungee',cursive;
+    font-size:12px;
+    letter-spacing:.06em;
+    color:#ff3b3b;
+    background:#151515;
+    padding:6px 12px;
+    border-radius:6px;
+    margin-bottom:14px;
+    text-shadow:0 0 6px #ff3b3b, 0 0 14px #ff3b3b;
+    animation:neonFlicker 4s infinite;
+  }
+  @keyframes neonFlicker{
+    0%,19%,21%,23%,80%,100%{ opacity:1; }
+    20%,22%,79%{ opacity:.4; }
+  }
+
+  .lights-row{
+    display:flex;
+    gap:14px;
+    margin:0 0 18px;
+  }
+  .lights-row .bulb{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--bulb-color);
+    box-shadow:0 0 6px 2px var(--bulb-color);
+    animation:bulbFlicker 2.6s ease-in-out infinite;
+  }
+  .lights-row .bulb:nth-child(1){ --bulb-color:#ff3b3b; animation-delay:.1s; }
+  .lights-row .bulb:nth-child(2){ --bulb-color:#ffb23b; animation-delay:.6s; }
+  .lights-row .bulb:nth-child(3){ --bulb-color:#3bb0ff; animation-delay:1.1s; }
+  .lights-row .bulb:nth-child(4){ --bulb-color:#ff3b8f; animation-delay:1.6s; }
+  .lights-row .bulb:nth-child(5){ --bulb-color:#3bff8f; animation-delay:2.0s; }
+  .lights-row .bulb:nth-child(6){ --bulb-color:#ff3b3b; animation-delay:.9s; }
+  @keyframes bulbFlicker{
+    0%,100%{ opacity:1; }
+    45%{ opacity:.25; }
+    55%{ opacity:1; }
+    70%{ opacity:.5; }
+  }
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(22px,5.6vw,28px);
+    line-height:1.28;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--gold);
+  }
+  h1 .name{
+    font-style:italic;
+    font-weight:400;
+    font-size:1em;
+    color:#5C7AC9;
+  }
+
+  .sub{
+    font-size:15px;
+    line-height:1.5;
+    color:#4A2530;
+    margin:0 0 18px;
+    max-width:34ch;
+  }
+
+  /* фоновые силуэты персонажей */
+  .bg-character{
+    position:fixed;
+    opacity:.2;
+    filter:saturate(.6) brightness(1.05) sepia(.2) hue-rotate(-15deg);
+    pointer-events:none;
+    z-index:0;
+    animation:bgDrift 10s ease-in-out infinite;
+  }
+  .bg-character.c1{
+    height:62vh;
+    left:-6%;
+    bottom:-4%;
+    animation-delay:0s;
+  }
+  .bg-character.c2{
+    height:44vh;
+    right:-4%;
+    top:-3%;
+    animation-delay:2s;
+  }
+  .bg-character.c3{
+    height:50vh;
+    right:-8%;
+    bottom:-6%;
+    animation-delay:4s;
+  }
+  @keyframes bgDrift{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-14px); }
+  }
+  @media (max-width:600px){
+    .bg-character{ opacity:.14; }
+    .bg-character.c1{ height:38vh; }
+    .bg-character.c2{ height:30vh; }
+    .bg-character.c3{ height:34vh; }
+  }
+
+  /* footpath */
+  .path-wrap{
+    position:relative;
+    height:150px;
+    margin:8px 0 22px;
+  }
+  svg.path{
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+  .path-line{
+    fill:none;
+    stroke:var(--moss);
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-dasharray:6 10;
+    stroke-dashoffset:1000;
+    animation:draw 2.6s ease forwards .3s;
+  }
+  @keyframes draw{
+    to{stroke-dashoffset:0;}
+  }
+  .foot{
+    opacity:0;
+    transform-origin:center;
+    animation:pop .4s ease forwards;
+  }
+  @keyframes pop{
+    from{opacity:0; transform:scale(.4);}
+    to{opacity:1; transform:scale(1);}
+  }
+  .dot-you, .dot-there{
+    font-size:22px;
+  }
+
+  .buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  button{
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    font-weight:600;
+    border:none;
+    border-radius:999px;
+    padding:13px 22px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+  .btn-yes{
+    background:var(--moss);
+    color:var(--paper);
+    box-shadow:0 8px 20px -6px rgba(122,46,58,0.6);
+  }
+  .btn-yes:hover{transform:translateY(-2px);}
+  .btn-no{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid rgba(42,22,32,0.2);
+    transition:transform .18s ease, background .15s ease, opacity .3s ease;
+    position:relative;
+    z-index:2;
+  }
+  .btn-no:hover{background:rgba(42,22,32,0.05);}
+  .btn-no.hiding{
+    opacity:0;
+    pointer-events:none;
+  }
+
+  .buttons.dest-hidden{
+    display:none;
+  }
+
+  .dest-picker{
+    margin-top:4px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .5s ease, opacity .4s ease .1s;
+  }
+  .dest-picker.open{
+    max-height:260px;
+    opacity:1;
+  }
+  .dest-label{
+    font-size:13px;
+    color:var(--moss);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  .dest-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .dest-btn{
+    background:rgba(122,46,58,0.08);
+    color:var(--ink);
+    border:1.5px solid transparent;
+    border-radius:14px;
+    padding:10px 14px;
+    font-size:14px;
+    font-weight:500;
+    text-align:left;
+    flex:1 1 calc(50% - 8px);
+  }
+  .dest-btn:hover{
+    border-color:var(--moss);
+    background:rgba(122,46,58,0.14);
+  }
+  .dest-btn.picked{
+    background:var(--moss);
+    color:var(--paper);
+    animation:destPop .35s ease;
+  }
+  @keyframes destPop{
+    0%{ transform:scale(1); }
+    40%{ transform:scale(1.06); }
+    100%{ transform:scale(1); }
+  }
+
+  .btn-yes.grown{
+    transform:scale(1.18);
+    padding:15px 30px;
+    box-shadow:0 12px 26px -6px rgba(122,46,58,0.7);
+    animation:yesPulse .5s ease;
+  }
+  @keyframes yesPulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.3); }
+    100%{ transform:scale(1.18); }
+  }
+
+  .custom-input{
+    display:none;
+    gap:8px;
+    margin-top:8px;
+  }
+  .custom-input.open{
+    display:flex;
+  }
+  .custom-input input{
+    flex:1 1 auto;
+    min-width:0;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:10px 14px;
+    border-radius:14px;
+    border:1.5px solid rgba(122,46,58,0.3);
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .custom-input input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+  }
+  .custom-confirm{
+    flex:0 0 auto;
+    background:var(--gold);
+    color:var(--paper);
+  }
+  .custom-confirm:hover{
+    background:#A83E4C;
+  }
+
+  .when-section{
+    margin-top:14px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .5s ease, opacity .4s ease .1s;
+  }
+  .when-section.open{
+    max-height:200px;
+    opacity:1;
+  }
+  .when-inputs{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .when-inputs input{
+    flex:1 1 auto;
+    min-width:0;
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    border-radius:14px;
+    border:1.5px solid rgba(122,46,58,0.3);
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .when-inputs input:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+  }
+  .send-btn{
+    width:100%;
+    padding:12px;
+    font-size:14px;
+  }
+  .send-btn:disabled{
+    opacity:.6;
+    cursor:default;
+  }
+  .send-status{
+    font-size:13px;
+    color:var(--moss);
+    margin-top:8px;
+    display:none;
+  }
+  .send-status.show{display:block;}
+
+  .confetti-piece{
+    position:fixed;
+    top:0;
+    font-size:18px;
+    pointer-events:none;
+    z-index:50;
+    animation:confettiRise 1.1s ease-out forwards;
+  }
+  @keyframes confettiRise{
+    0%{ transform:translateY(0) scale(.6) rotate(0deg); opacity:0; }
+    15%{ opacity:1; }
+    100%{ transform:translateY(-140px) scale(1) rotate(40deg); opacity:0; }
+  }
+
+  .reveal{
+    margin-top:20px;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:max-height .5s ease, opacity .4s ease .1s, margin-top .5s ease;
+  }
+  .reveal.open{
+    max-height:200px;
+    opacity:1;
+  }
+  .reveal-inner{
+    background:rgba(122,46,58,0.08);
+    border-radius:16px;
+    padding:16px 18px;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .reveal-inner strong{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--moss);
+  }
+
+  .maybe-text{
+    margin-top:16px;
+    font-size:14px;
+    color:#6B3F48;
+    display:none;
+  }
+  .maybe-text.show{display:block;}
+
+  @media (prefers-reduced-motion: reduce){
+    .sun, .path-line, .foot, .leaf, .card, .dest-btn.picked, .btn-yes.grown, .confetti-piece, .bg-character, .st-badge, .bulb{animation:none !important;}
+    .path-line{stroke-dashoffset:0;}
+    .foot{opacity:1;}
+    .card{opacity:1; transform:none;}
+    .character-strip img{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<img class="bg-character c1" src="char-1.png" alt="" aria-hidden="true">
+<img class="bg-character c2" src="char-2.png" alt="" aria-hidden="true">
+<img class="bg-character c3" src="char-3.png" alt="" aria-hidden="true">
+
+<div class="sun" aria-hidden="true"></div>
+<span class="leaf" style="left:12%; animation-duration:14s; animation-delay:0s;">🍃</span>
+<span class="leaf" style="left:78%; animation-duration:17s; animation-delay:3s; font-size:16px;">🍂</span>
+<span class="leaf" style="left:45%; animation-duration:19s; animation-delay:6s;">🍃</span>
+<span class="leaf" style="left:88%; animation-duration:15s; animation-delay:9s; font-size:16px;">🍁</span>
+
+<main class="card">
+  <div class="lights-row" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+  <span class="st-badge">HAWKINS, IN</span>
+  <h1>«Dear <span class="name">Аэлин</span>. Приглашаю вас прогуляться. Явка не строго обязательна, но настоятельно рекомендуется <em>твоя</em>.»</h1>
+  <p class="sub">Погода слишком хороша, чтобы провести её дома. Есть маршрут на примете.</p>
+
+  <div class="path-wrap" aria-hidden="true">
+    <svg class="path" viewBox="0 0 320 150" preserveAspectRatio="none">
+      <path class="path-line" d="M10,20 C 90,10 60,90 140,80 S 230,40 310,120" />
+    </svg>
+    <span class="dot-you" style="position:absolute; left:0; top:2px;">🏠</span>
+    <span class="foot" style="position:absolute; left:22%; top:38px; animation-delay:.9s;">👣</span>
+    <span class="foot" style="position:absolute; left:42%; top:66px; animation-delay:1.2s;">👣</span>
+    <span class="foot" style="position:absolute; left:63%; top:52px; animation-delay:1.5s;">👣</span>
+    <span class="foot" style="position:absolute; left:82%; top:88px; animation-delay:1.8s;">👣</span>
+    <span class="dot-there" style="position:absolute; right:0; top:100px;">🌳</span>
+  </div>
+
+  <div class="buttons" id="buttonsRow">
+    <button class="btn-yes" id="yesBtn" onclick="sayYes()">Да, пошли</button>
+    <button class="btn-no" id="noBtn" onclick="sayMaybe()">Может, потом</button>
+  </div>
+
+  <p class="maybe-text" id="maybeText">Ладно — тропинка никуда не денется. Напиши, когда будет удобно 🌿</p>
+
+  <div class="dest-picker" id="destPicker">
+    <p class="dest-label">Куда пойдём?</p>
+    <div class="dest-options" id="destOptions">
+      <button class="dest-btn" onclick="pickDest(this,'в Центральный парк')">🌳 Центральный парк</button>
+      <button class="dest-btn" onclick="pickDest(this,'на набережную Ишима')">🌊 Набережная Ишима</button>
+      <button class="dest-btn" onclick="pickDest(this,'в парк Жетысу')">🍃 Парк Жетысу</button>
+      <button class="dest-btn" onclick="pickDest(this,'в Парк Влюблённых, к Байтереку')">💫 Парк Влюблённых</button>
+      <button class="dest-btn" id="customBtn" onclick="toggleCustom(this)">✍️ Свой вариант</button>
+    </div>
+    <div class="custom-input" id="customInput">
+      <input type="text" id="customText" placeholder="Куда хочешь?" maxlength="60">
+      <button class="dest-btn custom-confirm" onclick="confirmCustom()">Готово</button>
+    </div>
+  </div>
+
+  <div class="when-section" id="whenSection">
+    <p class="dest-label">Когда?</p>
+    <div class="when-inputs">
+      <input type="date" id="dateInput">
+      <input type="time" id="timeInput">
+    </div>
+    <button class="btn-yes send-btn" id="sendBtn" onclick="sendAnswer()">Отправить</button>
+    <p class="send-status" id="sendStatus"></p>
+  </div>
+
+  <div class="reveal" id="reveal">
+    <div class="reveal-inner">
+      <strong>Отправлено!</strong> Идём <span id="destText">гулять</span> <span id="whenText"></span>.
+    </div>
+  </div>
+</main>
+
+<script>
+  const FORM_ENDPOINT = "https://formspree.io/f/xvzjealb";
+
+  let chosenDest = "";
+
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  const card = document.querySelector('.card');
+  let confirmed = false;
+
+  const noAlt = [
+    "Почему? 👀",
+    "Может, передумаешь? 🥺",
+    "Ну пожалуйста 👉👈",
+    "Обидно вообще-то 😢",
+    "Всё-таки останешься? 👀👀",
+    "Точно-точно? 🥹"
+  ];
+  let noIdx = 0;
+
+  function cycleNoText(){
+    noBtn.textContent = noAlt[noIdx % noAlt.length];
+    noIdx++;
+  }
+
+  function dodge(){
+    if(confirmed) return;
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+    const maxX = cardRect.width - btnRect.width - 24;
+    const maxY = cardRect.height - btnRect.height - 24;
+    const x = Math.random() * maxX - (btnRect.left - cardRect.left) + 12;
+    const y = Math.random() * maxY - (btnRect.top - cardRect.top) + 12;
+    noBtn.style.position = 'relative';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    cycleNoText();
+  }
+
+  noBtn.addEventListener('mouseenter', dodge);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
+
+  function sayYes(){
+    confirmed = true;
+    yesBtn.classList.add('grown');
+    noBtn.classList.add('hiding');
+    document.getElementById('maybeText').classList.remove('show');
+    document.getElementById('destPicker').classList.add('open');
+    document.getElementById('reveal').classList.remove('open');
+  }
+
+  function sayMaybe(){
+    cycleNoText();
+    document.getElementById('maybeText').classList.add('show');
+    document.getElementById('reveal').classList.remove('open');
+    document.getElementById('destPicker').classList.remove('open');
+    document.getElementById('whenSection').classList.remove('open');
+  }
+
+  function pickDest(btn, label){
+    document.querySelectorAll('.dest-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    document.getElementById('customInput').classList.remove('open');
+    chosenDest = label;
+    openWhenSection();
+  }
+
+  function toggleCustom(btn){
+    document.querySelectorAll('.dest-btn').forEach(b => b.classList.remove('picked'));
+    btn.classList.add('picked');
+    const box = document.getElementById('customInput');
+    box.classList.add('open');
+    document.getElementById('customText').focus();
+  }
+
+  function confirmCustom(){
+    const val = document.getElementById('customText').value.trim();
+    if(!val) return;
+    chosenDest = val;
+    openWhenSection();
+  }
+
+  document.getElementById('customText').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ confirmCustom(); }
+  });
+
+  function openWhenSection(){
+    const dateInput = document.getElementById('dateInput');
+    if(!dateInput.value){
+      dateInput.value = new Date().toISOString().slice(0,10);
+    }
+    document.getElementById('whenSection').classList.add('open');
+    document.getElementById('reveal').classList.remove('open');
+  }
+
+  function formatDate(dateStr){
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('ru-RU', { day:'numeric', month:'long', weekday:'long' });
+  }
+
+  function burstConfetti(){
+    const emojis = ['🎉','✨','🌿','💚','👣'];
+    const cardRect = card.getBoundingClientRect();
+    for(let i=0;i<10;i++){
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      piece.style.left = (cardRect.left + Math.random()*cardRect.width) + 'px';
+      piece.style.top = (cardRect.top + cardRect.height*0.6) + 'px';
+      piece.style.animationDelay = (Math.random()*0.2) + 's';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 1400);
+    }
+  }
+
+  async function sendAnswer(){
+    const dateVal = document.getElementById('dateInput').value;
+    const timeVal = document.getElementById('timeInput').value;
+    const statusEl = document.getElementById('sendStatus');
+    const sendBtn = document.getElementById('sendBtn');
+
+    if(!dateVal || !timeVal){
+      statusEl.textContent = 'Укажи дату и время 🙂';
+      statusEl.classList.add('show');
+      return;
+    }
+
+    const whenLabel = `${formatDate(dateVal)} в ${timeVal}`;
+    document.getElementById('destText').textContent = chosenDest;
+    document.getElementById('whenText').textContent = whenLabel;
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Отправляю...';
+
+    try{
+      await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          Куда: chosenDest,
+          Дата: formatDate(dateVal),
+          Время: timeVal
+        })
+      });
+      statusEl.textContent = 'Ответ отправлен ✉️';
+      burstConfetti();
+    }catch(err){
+      statusEl.textContent = 'Не отправилось, но вот ответ ниже 👇';
+    }
+
+    statusEl.classList.add('show');
+    sendBtn.textContent = 'Отправлено';
+    document.getElementById('whenSection').classList.remove('open');
+    document.getElementById('reveal').classList.add('open');
+  }
+</script>
+
+</body>
+</html>
